@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopUp Game - Modern Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 50px 0;
+            color: white;
+        }
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2em;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+            text-align: center;
+        }
+        .games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .game-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        .game-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .game-card h3 {
+            margin-bottom: 10px;
+        }
+        .game-card button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .game-card button:hover {
+            background: #5a67d8;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .payment-method {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .payment-method.selected {
+            background: #667eea;
+            color: white;
+        }
+        .quota-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .package {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .package:hover {
+            background: #e9ecef;
+        }
+        .package.selected {
+            background: #667eea;
+            color: white;
+        }
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: block;
+            margin: 20px auto;
+        }
+        .submit-btn:hover {
+            background: #5a67d8;
+        }
+        @media (max-width: 768px) {
+            .games {
+                grid-template-columns: 1fr;
+            }
+            .quota-packages {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>TopUp Game</h1>
+            <p>Top up game favoritmu dengan mudah dan cepat!</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="section" id="games">
+            <h2>Pilih Game</h2>
+            <div class="games">
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150/FF6B6B/FFFFFF?text=Mobile+Legends" alt="Mobile Legends">
+                    <h3>Mobile Legends</h3>
+                    <p>Top up diamonds untuk Mobile Legends</p>
+                    <button onclick="selectGame('Mobile Legends')">Pilih</button>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150/4ECDC4/FFFFFF?text=PUBG+Mobile" alt="PUBG Mobile">
+                    <h3>PUBG Mobile</h3>
+                    <p>Top up UC untuk PUBG Mobile</p>
+                    <button onclick="selectGame('PUBG Mobile')">Pilih</button>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150/45B7D1/FFFFFF?text=Free+Fire" alt="Free Fire">
+                    <h3>Free Fire</h3>
+                    <p>Top up diamonds untuk Free Fire</p>
+                    <button onclick="selectGame('Free Fire')">Pilih</button>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150/F7DC6F/000000?text=Valorant" alt="Valorant">
+                    <h3>Valorant</h3>
+                    <p>Top up VP untuk Valorant</p>
+                    <button onclick="selectGame('Valorant')">Pilih</button>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150/BB8FCE/FFFFFF?text=Genshin+Impact" alt="Genshin Impact">
+                    <h3>Genshin Impact</h3>
+                    <p>Top up Genesis Crystals</p>
+                    <button onclick="selectGame('Genshin Impact')">Pilih</button>
+                </div>
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150/85C1E9/FFFFFF?text=Arena+of+Valor" alt="Arena of Valor">
+                    <h3>Arena of Valor</h3>
+                    <p>Top up vouchers untuk Arena of Valor</p>
+                    <button onclick="selectGame('Arena of Valor')">Pilih</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="topup-form" style="display: none;">
+            <h2>Detail Top Up</h2>
+            <div class="form-group">
+                <label for="buyer-name">Nama Pembeli:</label>
+                <input type="text" id="buyer-name" placeholder="Masukkan nama Anda">
+            </div>
+            <div class="form-group">
+                <label for="game-id">ID Game:</label>
+                <input type="text" id="game-id" placeholder="Masukkan ID game Anda">
+            </div>
+            <div class="form-group">
+                <label for="amount">Jumlah Top Up:</label>
+                <select id="amount">
+                    <option value="">Pilih jumlah</option>
+                    <option value="50k">50.000 Diamonds - Rp 50.000</option>
+                    <option value="100k">100.000 Diamonds - Rp 100.000</option>
+                    <option value="250k">250.000 Diamonds - Rp 250.000</option>
+                    <option value="500k">500.000 Diamonds - Rp 500.000</option>
+                </select>
+            </div>
+            <h3>Metode Pembayaran</h3>
+            <div class="payment-methods">
+                <div class="payment-method" onclick="selectPayment('Bank Transfer')">Bank Transfer</div>
+                <div class="payment-method" onclick="selectPayment('GoPay')">GoPay</div>
+                <div class="payment-method" onclick="selectPayment('OVO')">OVO</div>
+                <div class="payment-method" onclick="selectPayment('Dana')">Dana</div>
+                <div class="payment-method" onclick="selectPayment('ShopeePay')">ShopeePay</div>
+            </div>
+            <button class="submit-btn" onclick="submitTopup()">Top Up Sekarang</button>
+        </section>
+
+        <section class="section" id="dana-topup">
+            <h2>Top Up Saldo Dana</h2>
+            <div class="form-group">
+                <label for="dana-amount">Jumlah Top Up Dana:</label>
+                <select id="dana-amount">
+                    <option value="">Pilih jumlah</option>
+                    <option value="50k">Rp 50.000</option>
+                    <option value="100k">Rp 100.000</option>
+                    <option value="200k">Rp 200.000</option>
+                    <option value="500k">Rp 500.000</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="dana-number">Nomor Dana:</label>
+                <input type="text" id="dana-number" placeholder="Masukkan nomor Dana Anda">
+            </div>
+            <button class="submit-btn" onclick="submitDanaTopup()">Top Up Dana</button>
+        </section>
+
+        <section class="section" id="quota-packages">
+            <h2>Paket Kuota</h2>
+            <div class="quota-packages">
+                <div class="package" onclick="selectPackage('Telkomsel 10GB - Rp 50.000')">
+                    <h4>Telkomsel</h4>
+                    <p>10GB - Rp 50.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('Telkomsel 25GB - Rp 100.000')">
+                    <h4>Telkomsel</h4>
+                    <p>25GB - Rp 100.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('XL 15GB - Rp 60.000')">
+                    <h4>XL</h4>
+                    <p>15GB - Rp 60.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('XL 30GB - Rp 120.000')">
+                    <h4>XL</h4>
+                    <p>30GB - Rp 120.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('Indosat 20GB - Rp 70.000')">
+                    <h4>Indosat</h4>
+                    <p>20GB - Rp 70.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('Indosat 40GB - Rp 140.000')">
+                    <h4>Indosat</h4>
+                    <p>40GB - Rp 140.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('Tri 12GB - Rp 55.000')">
+                    <h4>Tri</h4>
+                    <p>12GB - Rp 55.000</p>
+                </div>
+                <div class="package" onclick="selectPackage('Tri 25GB - Rp 110.000')">
+                    <h4>Tri</h4>
+                    <p>25GB - Rp 110.000</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="phone-number">Nomor HP:</label>
+                <input type="text" id="phone-number" placeholder="Masukkan nomor HP Anda">
+            </div>
+            <button class="submit-btn" onclick="submitQuota()">Beli Paket Kuota</button>
+        </section>
+    </div>
+
+    <script>
+        let selectedGame = '';
+        let selectedPayment = '';
+        let selectedPackage = '';
+
+        function selectGame(game) {
+            selectedGame = game;
+            document.getElementById('topup-form').style.display = 'block';
+            alert(`Game ${game} dipilih. Silakan isi detail top up.`);
+        }
+
+        function selectPayment(payment) {
+            selectedPayment = payment;
+            document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function selectPackage(package) {
+            selectedPackage = package;
+            document.querySelectorAll('.package').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function submitTopup() {
+            const name = document.getElementById('buyer-name').value;
+            const gameId = document.getElementById('game-id').value;
+            const amount = document.getElementById('amount').value;
+            
+            if (!name || !gameId || !amount || !selectedPayment) {
+                alert('Harap isi semua field dan pilih metode pembayaran!');
+                return;
+            }
+            
+            alert(`Top up berhasil!\nGame: ${selectedGame}\nNama: ${name}\nID: ${gameId}\nJumlah: ${amount}\nPembayaran: ${selectedPayment}`);
+        }
+
+        function submitDanaTopup() {
+            const amount = document.getElementById('dana-amount').value;
+            const number = document.getElementById('dana-number').value;
+            
+            if (!amount || !number) {
+                alert('Harap isi jumlah dan nomor Dana!');
+                return;
+            }
+            
+            alert(`Top up Dana berhasil!\nJumlah: ${amount}\nNomor: ${number}`);
+        }
+
+        function submitQuota() {
+            const phone = document.getElementById('phone-number').value;
+            
+            if (!selectedPackage || !phone) {
+                alert('Harap pilih paket dan isi nomor HP!');
+                return;
+            }
+            
+            alert(`Pembelian paket kuota berhasil!\nPaket: ${selectedPackage}\nNomor HP: ${phone}`);
+        }
+    </script>
+</body>
+</html>

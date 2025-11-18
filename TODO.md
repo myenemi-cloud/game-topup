@@ -1,0 +1,5 @@
+- [x] Modifikasi fungsi submitTopup untuk mengirim notifikasi ke WA dengan detail pesanan
+- [x] Modifikasi fungsi submitMembership untuk mengirim notifikasi ke WA dengan detail pesanan
+- [x] Modifikasi fungsi submitPulsaTopup untuk mengirim notifikasi ke WA dengan detail pesanan
+- [x] Modifikasi fungsi submitQuota untuk mengirim notifikasi ke WA dengan detail pesanan
+- [x] Test fungsi dengan membuka browser dan submit form

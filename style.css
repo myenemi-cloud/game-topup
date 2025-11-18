@@ -1,0 +1,462 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background: url('cyber.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: -1;
+}
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 0, 0.1) 0%, transparent 50%);
+    z-index: -1;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+header {
+    text-align: center;
+    padding: 20px 0 50px;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+header h1 {
+    font-size: 3em;
+    margin: 0;
+    text-shadow: 0 0 10px #00ffff;
+}
+.store-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.store-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+}
+.store-name {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+.event-slider {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.event-slide {
+    display: none;
+    position: relative;
+}
+.event-slide.active {
+    display: block;
+}
+.event-slide img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    image-rendering: auto;
+    -webkit-image-rendering: auto;
+    -moz-image-rendering: auto;
+    -o-image-rendering: auto;
+}
+.event-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 20px;
+    color: white;
+}
+.event-info h3 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+.event-info p {
+    margin: 0;
+    font-size: 1.1em;
+}
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.5em;
+    transition: background 0.3s;
+}
+.slider-btn:hover {
+    background: rgba(0,0,0,0.8);
+}
+.slider-btn.prev {
+    left: 10px;
+}
+.slider-btn.next {
+    right: 10px;
+}
+.section {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+.section h2 {
+    margin-bottom: 20px;
+    color: #ff00ff;
+    text-align: center;
+    text-shadow: 0 0 5px #ff00ff;
+}
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.game-card {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+}
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+    border-color: rgba(0, 255, 0, 0.8);
+}
+.game-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 0, 0.5);
+}
+.game-card h3 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+.game-card button {
+    background: linear-gradient(45deg, rgba(255, 0, 255, 0.8), rgba(0, 255, 255, 0.8));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 5px rgba(255, 0, 255, 0.3);
+}
+.game-card button:hover {
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+    transform: scale(1.05);
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ffffff;
+}
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    border-radius: 5px;
+    font-size: 1em;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: rgba(0, 255, 255, 0.8);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.payment-method {
+    flex: 1;
+    min-width: 150px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 0, 0.5);
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    box-shadow: 0 0 5px rgba(255, 255, 0, 0.2);
+}
+.payment-method:hover {
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.4);
+}
+.payment-method.selected {
+    background: linear-gradient(45deg, rgba(255, 255, 0, 0.8), rgba(0, 255, 255, 0.8));
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.5);
+}
+.diamond-options, .membership-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.diamond-option, .membership-option {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
+}
+.diamond-option:hover, .membership-option:hover {
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+    border-color: rgba(0, 255, 0, 0.8);
+}
+.diamond-option.selected, .membership-option.selected {
+    background: linear-gradient(45deg, rgba(0, 255, 0, 0.8), rgba(0, 255, 255, 0.8));
+    color: #000000;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+}
+.diamond-amount, .membership-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.diamond-price, .membership-price, .payment-fee {
+    color: #ffff00;
+    font-size: 0.9em;
+}
+.provider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+.provider-card {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 0, 255, 0.5);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+}
+.provider-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+    border-color: rgba(255, 0, 255, 0.8);
+}
+.provider-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+}
+.provider-card h3 {
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+.pulsa-amounts, .quota-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.pulsa-amount, .quota-option {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+.pulsa-amount:hover, .quota-option:hover {
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+    border-color: rgba(0, 255, 255, 0.8);
+}
+.pulsa-amount.selected, .quota-option.selected {
+    background: linear-gradient(45deg, rgba(0, 255, 255, 0.8), rgba(255, 0, 255, 0.8));
+    color: #000000;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+.amount-text, .quota-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.quota-price {
+    color: #ffff00;
+    font-size: 0.9em;
+}
+.quota-packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+.package {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 0, 255, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 5px rgba(255, 0, 255, 0.2);
+}
+.package:hover {
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.4);
+    border-color: rgba(255, 0, 255, 0.8);
+}
+.package.selected {
+    background: linear-gradient(45deg, rgba(255, 0, 255, 0.8), rgba(0, 255, 255, 0.8));
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+.submit-btn {
+    background: linear-gradient(45deg, rgba(0, 255, 255, 0.8), rgba(255, 0, 255, 0.8));
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    text-shadow: 0 0 5px #ffffff;
+}
+.submit-btn:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6), 0 0 30px rgba(255, 0, 255, 0.4);
+    transform: scale(1.05);
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}
+.close-btn:hover {
+    background: rgba(255, 0, 0, 1);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+.footer {
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 40px 0 20px;
+    margin-top: 50px;
+    color: #ffffff;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.footer-section h3 {
+    color: #ff00ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #ff00ff;
+}
+.footer-section p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-section ul li {
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+.footer-section ul li:before {
+    content: "•";
+    color: #00ffff;
+    margin-right: 10px;
+}
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(45deg, #25D366, #128C7E);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.3);
+}
+.whatsapp-btn:hover {
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+    transform: translateY(-2px);
+}
+.whatsapp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
